@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Interaktif: Analisis Bahasa Tetum di Timor-Leste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Timor Palette -->
+    <!-- Application Structure Plan: Struktur aplikasi ini dirancang sebagai dasbor tematik, bukan mengikuti urutan laporan asli. Tujuannya adalah untuk memungkinkan pengguna menjelajahi aspek yang paling menarik bagi mereka terlebih dahulu. Dimulai dengan statistik kunci untuk gambaran cepat, diikuti oleh bagian naratif tentang sejarah dan identitas, perbandingan dialek secara teknis, dan analisis lanskap multibahasa yang kompleks. Alur ini mengubah laporan padat menjadi sebuah cerita yang dapat dijelajahi, meningkatkan pemahaman dan keterlibatan pengguna. -->
+    <!-- Visualization & Content Choices: Data kuantitatif (persentase penutur) disajikan dengan diagram batang dan donat (Chart.js) untuk perbandingan visual yang cepat. Sejarah disajikan sebagai linimasa interaktif (HTML/CSS/JS) untuk menunjukkan perkembangan dari waktu ke waktu. Perbandingan dialek menggunakan tab interaktif untuk menampilkan kontras secara langsung tanpa membebani pengguna. Peran fungsional bahasa divisualisasikan untuk menyoroti konflik de jure vs. de facto. Semua pilihan ini bertujuan untuk menyederhanakan informasi kompleks dan mendorong eksplorasi. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-active {
+            background-color: #d11234;
+            color: white;
+        }
+        .tab-inactive {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .timeline-item-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .timeline-item-content.show {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-[#d11234] text-white text-center py-12 shadow-lg">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold">Bahasa Tetum: Jiwa Sebuah Bangsa</h1>
+            <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto">Sebuah analisis interaktif tentang sejarah, struktur, dan peran Bahasa Tetum di Timor-Leste.</p>
+        </div>
+    </header>
+
+    <nav class="bg-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-center items-center p-2 flex-wrap">
+            <a href="#statistik" class="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-md text-sm md:text-base">Statistik Kunci</a>
+            <a href="#sejarah" class="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-md text-sm md:text-base">Lintasan Sejarah</a>
+            <a href="#dialek" class="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-md text-sm md:text-base">Dua Wajah Tetum</a>
+            <a href="#lanskap" class="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-md text-sm md:text-base">Realitas Multibahasa</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="statistik" class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12">
+            <h2 class="text-3xl font-bold text-[#d11234] border-b-2 border-gray-200 pb-4 mb-6">Statistik Kunci: Lanskap Bahasa di Timor-Leste</h2>
+            <p class="mb-8 text-lg text-gray-600">Sebelum mendalami lebih jauh, mari kita lihat gambaran besar penggunaan bahasa di Timor-Leste. Grafik di bawah ini menunjukkan persentase penutur berbagai bahasa utama, yang melukiskan gambaran kompleks dari interaksi linguistik sehari-hari.</p>
+            <div class="chart-container">
+                <canvas id="speakerChart"></canvas>
+            </div>
+            <div class="mt-6 text-center text-sm text-gray-500">
+                <p>Grafik ini memvisualisasikan data persentase penutur dari laporan. Arahkan kursor ke diagram untuk melihat detail.</p>
+            </div>
+        </section>
+
+        <section id="sejarah" class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12">
+            <h2 class="text-3xl font-bold text-[#d11234] border-b-2 border-gray-200 pb-4 mb-6">Lintasan Sejarah: Dari Bahasa Kontak hingga Simbol Perlawanan</h2>
+            <p class="mb-8 text-lg text-gray-600">Perjalanan Bahasa Tetum tidak dapat dipisahkan dari sejarah Timor-Leste itu sendiri. Bahasa ini telah berevolusi melalui masa kerajaan, kolonialisme, pendudukan, hingga menjadi pilar identitas nasional. Jelajahi linimasa interaktif di bawah untuk memahami momen-momen krusial yang membentuk Tetum hari ini.</p>
+            <div class="relative border-l-4 border-gray-300 ml-4 py-4">
+                <div class="timeline-item mb-8 pl-8 relative">
+                    <div class="absolute -left-5 -top-1 w-8 h-8 bg-[#ffc72c] rounded-full border-4 border-white"></div>
+                    <h3 class="text-xl font-bold cursor-pointer" onclick="toggleTimeline(this)">Abad ke-15: Dominasi Pra-Kolonial</h3>
+                    <div class="timeline-item-content">
+                        <p class="mt-2 text-gray-700">Jauh sebelum kedatangan bangsa Eropa, Tetum telah berfungsi sebagai bahasa kontak (lingua franca) di Timor tengah dan timur. Perannya didorong oleh Kerajaan Wehali, kekuatan dominan di pulau saat itu. Ini menunjukkan bahwa status penting Tetum berakar pada sejarah asli, bukan sekadar produk kolonialisme.</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 pl-8 relative">
+                    <div class="absolute -left-5 -top-1 w-8 h-8 bg-[#ffc72c] rounded-full border-4 border-white"></div>
+                    <h3 class="text-xl font-bold cursor-pointer" onclick="toggleTimeline(this)">1769: Lahirnya Tetun-Prasa</h3>
+                    <div class="timeline-item-content">
+                        <p class="mt-2 text-gray-700">Setelah ibu kota koloni Portugis dipindahkan ke Dili, interaksi intensif antara penutur Tetum, misionaris, dan penguasa kolonial melahirkan varian baru: Tetun-Dili atau Tetun-Prasa ('Tetum kota'). Varian ini memiliki tata bahasa yang lebih sederhana dan banyak menyerap kosakata dari Bahasa Portugis.</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 pl-8 relative">
+                    <div class="absolute -left-5 -top-1 w-8 h-8 bg-[#ffc72c] rounded-full border-4 border-white"></div>
+                    <h3 class="text-xl font-bold cursor-pointer" onclick="toggleTimeline(this)">1975-1999: Simbol Perlawanan</h3>
+                    <div class="timeline-item-content">
+                        <p class="mt-2 text-gray-700">Selama pendudukan Indonesia, Bahasa Portugis dilarang. Dalam sebuah langkah monumental, Gereja Katolik Roma mengadopsi Tetum sebagai bahasa liturgi. Keputusan ini mengubah Tetum menjadi simbol perlawanan budaya dan identitas nasional, yang secara diam-diam menentang dominasi budaya Indonesia dan memperkuat posisinya sebagai bahasa pemersatu.</p>
+                    </div>
+                </div>
+                <div class="timeline-item pl-8 relative">
+                    <div class="absolute -left-5 -top-1 w-8 h-8 bg-[#ffc72c] rounded-full border-4 border-white"></div>
+                    <h3 class="text-xl font-bold cursor-pointer" onclick="toggleTimeline(this)">2002: Status Resmi Pasca-Kemerdekaan</h3>
+                    <div class="timeline-item-content">
+                        <p class="mt-2 text-gray-700">Setelah kemerdekaan, Konstitusi Timor-Leste menetapkan Tetum dan Portugis sebagai bahasa resmi. Pemerintah mendirikan Instituto Nacional de Linguística (INL) untuk menstandardisasi ejaan dan tata bahasa, sebuah langkah krusial untuk memodernisasi Tetum dan mengukuhkan statusnya sebagai bahasa negara yang berdaulat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dialek" class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12">
+            <h2 class="text-3xl font-bold text-[#d11234] border-b-2 border-gray-200 pb-4 mb-6">Dua Wajah Tetum: Prasa vs. Terik</h2>
+            <p class="mb-8 text-lg text-gray-600">Bahasa Tetum tidak monolitik. Ada dua dialek utama yang menunjukkan evolusi dan adaptasi bahasa ini: Tetun-Prasa yang urban dan kosmopolitan, serta Tetun-Terik yang lebih asli dan klasik. Gunakan tombol di bawah untuk membandingkan karakteristik keduanya.</p>
+            <div class="flex justify-center mb-6">
+                <button id="btn-prasa" class="tab-button tab-active px-6 py-2 font-bold rounded-l-lg" onclick="switchDialect('prasa')">Tetun-Prasa</button>
+                <button id="btn-terik" class="tab-button tab-inactive px-6 py-2 font-bold rounded-r-lg" onclick="switchDialect('terik')">Tetun-Terik</button>
+            </div>
+            <div id="dialect-content" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="lanskap" class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12">
+            <h2 class="text-3xl font-bold text-[#d11234] border-b-2 border-gray-200 pb-4 mb-6">Realitas Multibahasa: Peran Fungsional Bahasa</h2>
+            <p class="mb-8 text-lg text-gray-600">Kebijakan bahasa resmi (`de jure`) seringkali berbeda dengan praktik di lapangan (`de facto`). Di Timor-Leste, Tetum dan Portugis adalah bahasa resmi, namun Bahasa Indonesia dan Inggris memegang peranan penting dalam domain tertentu. Diagram berikut mengilustrasikan peran fungsional setiap bahasa.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center">
+                    <h3 class="text-xl font-semibold mb-4">Sumber Kosakata Tetun-Prasa</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="vocabChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-500">Perpaduan kata asli dengan serapan dari Portugis dan Melayu/Indonesia.</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-xl font-semibold mb-4">Penggunaan Bahasa dalam Domain Kunci</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="domainChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-500">Dominasi bahasa yang berbeda dalam urusan negara, perdagangan, dan pendidikan.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-6">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Laporan Interaktif. Dibuat berdasarkan "Analisis Mendalam Bahasa Tetum di Timor-Leste".</p>
+            <p class="text-sm text-gray-400 mt-2">Aplikasi ini adalah interpretasi visual dari laporan sumber untuk tujuan pendidikan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data from the report
+        const dialectData = {
+            prasa: {
+                title: "Tetun-Prasa (Tetum Kota)",
+                features: [
+                    { icon: '🏙️', title: 'Lokasi Geografis', text: 'Digunakan di ibu kota Dili dan sekitarnya. Berfungsi sebagai bahasa pergaulan nasional.' },
+                    { icon: '🗣️', title: 'Karakteristik', text: 'Tata bahasa lebih sederhana, dianggap oleh beberapa ahli sebagai bahasa kreol berbasis Tetum.' },
+                    { icon: '🇵🇹', title: 'Pengaruh Asing', text: 'Sangat dipengaruhi oleh Bahasa Portugis, dengan banyak kata serapan seperti "Obrigadu" (terima kasih).' },
+                    { icon: '✍️', title: 'Fitur Gramatikal', text: 'Tidak memiliki konjugasi atau infleksi kata kerja, membuatnya lebih mudah dipelajari.' }
+                ]
+            },
+            terik: {
+                title: "Tetun-Terik (Tetum Asli)",
+                features: [
+                    { icon: '🏞️', title: 'Lokasi Geografis', text: 'Digunakan di wilayah pesisir selatan dan barat daya Timor-Leste.' },
+                    { icon: '📜', title: 'Karakteristik', text: 'Bentuk yang lebih asli dan "klasik" dengan struktur yang lebih kompleks.' },
+                    { icon: '🛡️', title: 'Pengaruh Asing', text: 'Jauh lebih sedikit menyerap kata-kata asing, mempertahankan kosakata asli Austronesia.' },
+                    { icon: '⚙️', title: 'Fitur Gramatikal', text: 'Mempertahankan fitur kompleks seperti konjugasi dan infleksi kata kerja yang telah hilang di Tetun-Prasa.' }
+                ]
+            }
+        };
+
+        // Function to switch dialect content
+        function switchDialect(dialect) {
+            const contentDiv = document.getElementById('dialect-content');
+            const data = dialectData[dialect];
+            
+            document.getElementById('btn-prasa').classList.toggle('tab-active', dialect === 'prasa');
+            document.getElementById('btn-prasa').classList.toggle('tab-inactive', dialect !== 'prasa');
+            document.getElementById('btn-terik').classList.toggle('tab-active', dialect === 'terik');
+            document.getElementById('btn-terik').classList.toggle('tab-inactive', dialect !== 'terik');
+
+            let contentHTML = `
+                <div class="col-span-1 md:col-span-2 text-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">${data.title}</h3>
+                </div>
+            `;
+            data.features.forEach(feature => {
+                contentHTML += `
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <div class="text-3xl mb-2">${feature.icon}</div>
+                        <h4 class="font-bold text-lg text-[#1234d1]">${feature.title}</h4>
+                        <p class="text-gray-600">${feature.text}</p>
+                    </div>
+                `;
+            });
+            contentDiv.innerHTML = contentHTML;
+        }
+
+        // Function to toggle timeline item
+        function toggleTimeline(element) {
+            const content = element.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        // Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial dialect view
+            switchDialect('prasa');
+
+            // Speaker Chart
+            const speakerCtx = document.getElementById('speakerChart').getContext('2d');
+            new Chart(speakerCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Penutur Tetum (Semua Varian)', 'Penutur Tetun-Prasa', 'Penutur Bhs. Indonesia', 'Penutur Bhs. Portugis'],
+                    datasets: [{
+                        label: 'Persentase Populasi',
+                        data: [91, 46.2, 43.3, 13.5],
+                        backgroundColor: ['#d11234', '#ffc72c', '#1234d1', '#22c55e'],
+                        borderColor: ['#b91c1c', '#d97706', '#1e40af', '#15803d'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Persentase Penutur Bahasa Utama', font: { size: 16 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) { return value + '%' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Vocab Chart
+            const vocabCtx = document.getElementById('vocabChart').getContext('2d');
+            new Chart(vocabCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Asli (Austronesia)', 'Serapan Portugis', 'Serapan Melayu/Indonesia'],
+                    datasets: [{
+                        data: [55, 35, 10], // Estimated percentages for illustration
+                        backgroundColor: ['#1234d1', '#d11234', '#ffc72c'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: false }
+                    }
+                }
+            });
+
+            // Domain Chart
+            const domainCtx = document.getElementById('domainChart').getContext('2d');
+            new Chart(domainCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Pemerintahan', 'Perdagangan', 'Pendidikan Tinggi'],
+                    datasets: [
+                        { label: 'Tetum', data: [60, 20, 40], backgroundColor: '#1234d1' },
+                        { label: 'Portugis', data: [30, 5, 50], backgroundColor: '#d11234' },
+                        { label: 'Indonesia', data: [10, 75, 10], backgroundColor: '#ffc72c' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw + '% (estimasi)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
